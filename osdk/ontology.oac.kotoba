@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3312
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityindustrialmachineryrepair.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3312")
+  (:iri-base "https://itonami.cloud/ns/community-industrial-machinery-repair#")
+
+  (class :community-industrial-machinery-repair/RepairAuthority
+    (:extends [:kotoba/Resource])
+    (:implements [:community-industrial-machinery-repair/DomainGovernedArtifact])
+    (:primary-key :community-industrial-machinery-repair/entityId)
+    (:required [:community-industrial-machinery-repair/entityId :community-industrial-machinery-repair/operatorName :community-industrial-machinery-repair/certificationLevel :community-industrial-machinery-repair/isicScopeCode :community-industrial-machinery-repair/registrationTimestamp :community-industrial-machinery-repair/activeStatus])
+    (:invariant "A RepairOperation or CertificationRecord cannot be created unless a RepairAuthority with activeStatus=true and matching isicScopeCode exists")
+    (:meaning "Enforces that only registered and active repair authorities may initiate repair operations or issue certifications."))
+
+  (class :community-industrial-machinery-repair/MachineryAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:community-industrial-machinery-repair/DomainGovernedArtifact])
+    (:primary-key :community-industrial-machinery-repair/entityId)
+    (:required [:community-industrial-machinery-repair/entityId :community-industrial-machinery-repair/assetTag :community-industrial-machinery-repair/equipmentType :community-industrial-machinery-repair/manufacturer :community-industrial-machinery-repair/operatingHours :community-industrial-machinery-repair/intakeTimestamp :community-industrial-machinery-repair/roboticsAssisted])
+    (:invariant "A MachineryAsset must have at least one DiagnosticPhase before any RepairOperation can be initiated, and must have a completed RepairOperati")
+    (:meaning "Manages the lifecycle of a machinery asset from intake through diagnosis, repair, and certification."))
+
+  (class :community-industrial-machinery-repair/DiagnosticPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:community-industrial-machinery-repair/DomainGovernedArtifact])
+    (:primary-key :community-industrial-machinery-repair/entityId)
+    (:required [:community-industrial-machinery-repair/entityId :community-industrial-machinery-repair/phaseCode :community-industrial-machinery-repair/diagnosticFindings :community-industrial-machinery-repair/roboticsConfidence :community-industrial-machinery-repair/startedAt :community-industrial-machinery-repair/completedAt])
+    (:invariant "A CertificationRecord's issuing RepairAuthority must hold certificationLevel sufficient for the MachineryAsset's equipmentType and isicScope")
+    (:meaning "Validates that the certification scope of the issuing authority covers the equipment type and ISIC code of the machinery asset."))
+
+  (class :community-industrial-machinery-repair/RepairOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:community-industrial-machinery-repair/DomainGovernedArtifact])
+    (:primary-key :community-industrial-machinery-repair/entityId)
+    (:required [:community-industrial-machinery-repair/entityId :community-industrial-machinery-repair/operationType :community-industrial-machinery-repair/partsReplaced :community-industrial-machinery-repair/laborHours :community-industrial-machinery-repair/startedAt :community-industrial-machinery-repair/completedAt])
+    (:invariant "If roboticsAssisted=true on a MachineryAsset, then all associated DiagnosticPhase entries must have roboticsConfidence >= 0.85 before any Re")
+    (:meaning "Ensures that robotics-assisted diagnostics meet minimum confidence thresholds before proceeding to repair."))
+
+  (class :community-industrial-machinery-repair/CertificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-industrial-machinery-repair/DomainGovernedArtifact])
+    (:primary-key :community-industrial-machinery-repair/entityId)
+    (:required [:community-industrial-machinery-repair/entityId :community-industrial-machinery-repair/certificateNumber :community-industrial-machinery-repair/inspectionResult :community-industrial-machinery-repair/validityPeriod :community-industrial-machinery-repair/issuedAt :community-industrial-machinery-repair/expiresAt])
+    (:invariant "A RepairLedgerEntry with immutable=true must never be modified or deleted; any correction must be appended as a new ledger entry referencing")
+    (:meaning "Guarantees that repair ledger entries are append-only and tamper-evident."))
+
+  (class :community-industrial-machinery-repair/RepairLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-industrial-machinery-repair/DomainGovernedArtifact])
+    (:primary-key :community-industrial-machinery-repair/entityId)
+    (:required [:community-industrial-machinery-repair/entityId :community-industrial-machinery-repair/eventCode :community-industrial-machinery-repair/eventPayload :community-industrial-machinery-repair/ledgerHash :community-industrial-machinery-repair/recordedAt :community-industrial-machinery-repair/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording a repair or certification event for traceability."))
+
+  (relation :community-industrial-machinery-repair/authorityHoldsCertification
+    (:from :community-industrial-machinery-repair/RepairAuthority)
+    (:to :community-industrial-machinery-repair/CertificationRecord)
+    (:foreign-key :community-industrial-machinery-repair/entityId))
+
+  (relation :community-industrial-machinery-repair/assetUnderRepair
+    (:from :community-industrial-machinery-repair/MachineryAsset)
+    (:to :community-industrial-machinery-repair/RepairOperation)
+    (:foreign-key :community-industrial-machinery-repair/entityId))
+
+  (relation :community-industrial-machinery-repair/diagnosticPhaseOfAsset
+    (:from :community-industrial-machinery-repair/MachineryAsset)
+    (:to :community-industrial-machinery-repair/DiagnosticPhase)
+    (:foreign-key :community-industrial-machinery-repair/entityId))
+
+  (relation :community-industrial-machinery-repair/operationCertifiedBy
+    (:from :community-industrial-machinery-repair/RepairOperation)
+    (:to :community-industrial-machinery-repair/CertificationRecord)
+    (:foreign-key :community-industrial-machinery-repair/entityId))
+
+  (relation :community-industrial-machinery-repair/ledgerEntryForAsset
+    (:from :community-industrial-machinery-repair/MachineryAsset)
+    (:to :community-industrial-machinery-repair/RepairLedgerEntry)
+    (:foreign-key :community-industrial-machinery-repair/entityId))
+
+  (action :community-industrial-machinery-repair/register-repair-authority
+    (:target :community-industrial-machinery-repair/RepairAuthority)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new qualified operator or shop as a repair authority with certification scope."))
+
+  (action :community-industrial-machinery-repair/intake-machinery-asset
+    (:target :community-industrial-machinery-repair/MachineryAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the intake of an existing industrial equipment item for repair or overhaul."))
+
+  (action :community-industrial-machinery-repair/initiate-diagnostic-phase
+    (:target :community-industrial-machinery-repair/DiagnosticPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Start a new diagnostic phase on a machinery asset, optionally with robotics-assisted analysis."))
+
+  (action :community-industrial-machinery-repair/execute-repair-operation
+    (:target :community-industrial-machinery-repair/RepairOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log and track a discrete repair or overhaul operation including teardown and part replacement."))
+
+  (action :community-industrial-machinery-repair/issue-certification-record
+    (:target :community-industrial-machinery-repair/CertificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a post-repair certification record after successful inspection of a repaired asset."))
+
+  (action :community-industrial-machinery-repair/append-repair-ledger-entry
+    (:target :community-industrial-machinery-repair/RepairLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit-ledger entry for a repair or certification event."))
+
+)

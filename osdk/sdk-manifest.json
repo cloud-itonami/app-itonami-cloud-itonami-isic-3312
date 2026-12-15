@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-331-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3312",
+  "ontologySha256": "9422337ff0bec84ce57b3062c2126b7e1029524dc8ac0894198adf3093f552e8",
+  "ontologyMetadataSha256": "d9bd3e9b7bfc6491fbd7bbd382e2a65415f157b376f1db439931f577825b2a5d",
+  "sdkTreeSha256": "5516f04c52079b5aa4cfe125bcd613ac3bdd81c9a2c960990548c9776fccf965",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "707ff619b9ca9491cd237f07eab8d797b64d1ef96754b7d9d7a2b83a4326d666"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "369418018cea77b9dfde9ce82e20e4e0281129d0836ba89c1eebec4ce08d4363"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e14c33d6a18fe3527b609671972e685a1989a224ffa81909dc4801e50c0b34ce"
+    },
+    {
+      "path": "sdk/ontology/actions/appendRepairLedgerEntry.ts",
+      "sha256": "c476a8f7492ec4eebf26802af0f05574bf103fc31b5df05947925e2ebfc298de"
+    },
+    {
+      "path": "sdk/ontology/actions/executeRepairOperation.ts",
+      "sha256": "36247bc89ae2fbd69246286c2bec311603530bba4d07f536f5ca9015f7e5031b"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateDiagnosticPhase.ts",
+      "sha256": "8b570e2024ebd10007c3f27be40ebe092f1b7df6f1d74c10ea932da89972f1c5"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeMachineryAsset.ts",
+      "sha256": "fff818dcbf097b193b5bd31ed749a060e74a53aa468705cd868586c90ccc34e7"
+    },
+    {
+      "path": "sdk/ontology/actions/issueCertificationRecord.ts",
+      "sha256": "eb3c54e073bdd98da03e9a82dc89eaf8fdfa82fc991c412a7a9d725e15c9370d"
+    },
+    {
+      "path": "sdk/ontology/actions/registerRepairAuthority.ts",
+      "sha256": "440079910dd204d9d986dbce6d0085c6dcb38756efc8248b56143b2e49bbdc81"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "befce58c3998bc53236dc4da3ac790dd569e3563f8db81e0f4040d66fc2c2ef9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "26facba5e5949a677edb5949d677e893d47fbec587407ccfdb0b979cb9b1f734"
+    },
+    {
+      "path": "sdk/ontology/objects/CertificationRecord.ts",
+      "sha256": "a29870af24db604bf43cf6f27d742d670f3cb16e28c27b383280c5fd182797ca"
+    },
+    {
+      "path": "sdk/ontology/objects/DiagnosticPhase.ts",
+      "sha256": "6cd881f6d04dcad0897a596e465d07d3f9343551116dfba52ef3ee4db795eb37"
+    },
+    {
+      "path": "sdk/ontology/objects/MachineryAsset.ts",
+      "sha256": "2c076605247f9776030dbf0a5408cf2dab5ffe602727fa7846b50a55075bf998"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairAuthority.ts",
+      "sha256": "9f2f38f0876ba7ff0147e5a5c152c725f4831e64fdee731fdf6a3b0fa651537e"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairLedgerEntry.ts",
+      "sha256": "9b91f204692f1812818cadd6d44dc5ac37cffcfbca1d6dace2d23c2770ea073a"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairOperation.ts",
+      "sha256": "9a3ee2083653d17f31cb28fd957c476acd9226d6d833ff0662353eba716afce3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
